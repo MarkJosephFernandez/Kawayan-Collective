@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Kawayan Collective — Kanban</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+    <header class="topbar">
+        <h1>🎋 Kawayan Collective · Production Kanban</h1>
+        <div class="controls">
+            <input id="searchInput" type="search" placeholder="Search batch ID or species..." />
+            <button id="themeToggle" class="theme-toggle" title="Toggle theme">
+                <span class="theme-icon">🌙</span>
+            </button>
+            <button id="addBtn" class="primary">+ Add Batch</button>
+            <button id="resetBtn" title="Reset to sample data">Reset Sample</button>
+        </div>
+    </header>
+
+    <main class="board-wrap">
+        <section id="board" class="board">
+        </section>
+    </main>
+
+    <div id="modal" class="modal hidden" role="dialog" aria-modal="true">
+        <div class="modal-panel">
+            <h2 id="modalTitle">Add Batch</h2>
+            <form id="batchForm">
+                <input type="hidden" id="cardId" />
+                <label>Batch ID
+                    <input id="batchId" required />
+                </label>
+                <label>Species
+                    <input id="species" required placeholder="e.g., Bambusa blumeana" />
+                </label>
+                <label>Culms (quantity)
+                    <input id="quantity" type="number" min="1" required />
+                </label>
+                <label>Pole Age (months)
+                    <input id="poleAge" type="number" min="0" />
+                </label>
+                <label>Assigned to
+                    <input id="assignee" placeholder="Worker/Team name" />
+                </label>
+                <label>Notes
+                    <textarea id="notes" rows="3" placeholder="Additional information..."></textarea>
+                </label>
+                <div class="modal-actions">
+                    <button type="button" id="cancelBtn">Cancel</button>
+                    <button type="button" id="deleteBtn" class="danger hidden">Delete</button>
+                    <button type="submit" class="primary">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <small>Stakloy Yellow AVR Chapter</small>
+    </footer>
+    <script src="script.js"></script>
+</body>
+
+</html>
